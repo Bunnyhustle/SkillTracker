@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17102f">
+  <title>SkillTrack</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: white;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #17102f, #071b36);
+    }
+
+    main {
+      width: min(480px, 100%);
+      margin: auto;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .logo {
+      width: min(160px, 40vw);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 28px;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    input,
+    button {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    button {
+      color: white;
+      background: #9333ea;
+      cursor: pointer;
+    }
+
+    button:active {
+      opacity: 0.85;
+    }
+
+    .skill {
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.10);
+      text-align: left;
+    }
+
+    .progress {
+      height: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .progress div {
+      height: 100%;
+      background: linear-gradient(90deg, #9333ea, #22d3ee);
+    }
+
+    .skill button {
+      background: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <svg
+      class="logo"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 512 512"
+      role="img"
+      aria-label="SkillTrack"
+    >
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#17102f"/>
+          <stop offset="100%" stop-color="#071b36"/>
+        </linearGradient>
+
+        <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#a855f7"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+
+        <linearGradient id="book" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9333ea"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+      <rect
+        x="8"
+        y="8"
+        width="496"
+        height="496"
+        rx="94"
+        fill="none"
+        stroke="url(#accent)"
+        stroke-width="5"
+      />
+
+      <path
+        d="M145 135 L256 85 L367 135 L256 185 Z"
+        fill="#9333ea"
+        stroke="#c4b5fd"
+        stroke-width="4"
+      />
+      <path
+        d="M190 158 L190 190 Q256 230 322 190 L322 158"
+        fill="#6d28d9"
+      />
+      <path
+        d="M365 135 L365 190"
+        stroke="#fbbf24"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <circle cx="365" cy="197" r="9" fill="#fbbf24"/>
+
+      <rect x="145" y="270" width="48" height="90" rx="8" fill="#9333ea"/>
+      <rect x="210" y="235" width="48" height="125" rx="8" fill="#6366f1"/>
+      <rect x="275" y="195" width="48" height="165" rx="8" fill="#3b82f6"/>
+      <rect x="340" y="155" width="48" height="205" rx="8" fill="#22d3ee"/>
+
+      <path
+        d="M125 285 Q230 220 350 120"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+      <path
+        d="M315 120 L365 110 L355 160"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+
+      <path
+        d="M95 365 Q175 335 256 385 Q337 335 417 365
+           L417 405 Q337 375 256 425
+           Q175 375 95 405 Z"
+        fill="url(#book)"
+        stroke="#ffffff"
+        stroke-width="4"
+      />
+      <path
+        d="M256 385 L256 425"
+        stroke="#ffffff"
+        stroke-width="4"
+      />
+
+      <text
+        x="256"
+        y="465"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="38"
+        font-weight="bold"
+        fill="white"
+      >SkillTrack</text>
+    </svg>
+
+    <h1>SkillTrack</h1>
+    <p>Track what you are learning.</p>
+
+    <form id="skillForm">
+      <input
+        id="skillName"
+        required
+        maxlength="60"
+        placeholder="Skill name"
+        autocomplete="off"
+      >
+      <input
+        id="skillProgress"
+        required
+        type="number"
+        min="0"
+        max="100"
+        value="0"
+        aria-label="Progress percentage"
+      >
+      <button type="submit">Add skill</button>
+    </form>
+
+    <section id="skills" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const form = document.querySelector("#skillForm");
+    const nameInput = document.querySelector("#skillName");
+    const progressInput = document.querySelector("#skillProgress");
+    const skillsElement = document.querySelector("#skills");
+
+    let skills = [];
+
+    try {
+      skills = JSON.parse(
+        localStorage.getItem("skilltrack-skills") || "[]"
+      );
+    } catch {
+      skills = [];
+    }
+
+    function save() {
+      localStorage.setItem(
+        "skilltrack-skills",
+        JSON.stringify(skills)
+      );
+    }
+
+    function render() {
+      skillsElement.replaceChildren();
+
+      skills.forEach((skill, index) => {
+        const item = document.createElement("div");
+        item.className = "skill";
+
+        const title = document.createElement("strong");
+        title.textContent = skill.name;
+
+        const percentage = document.createElement("span");
+        percentage.textContent = ` — ${skill.progress}%`;
+
+        const progress = document.createElement("div");
+        progress.className = "progress";
+
+        const fill = document.createElement("div");
+        fill.style.width = `${skill.progress}%`;
+        progress.append(fill);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.dataset.index = index;
+
+        item.append(title, percentage, progress, remove);
+        skillsElement.append(item);
+      });
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      skills.push({
+        name: nameInput.value.trim(),
+        progress: Number(progressInput.value)
+      });
+
+      save();
+      render();
+      form.reset();
+    });
+
+    skillsElement.addEventListener("click", event => {
+      if (event.target.dataset.index === undefined) return;
+
+      skills.splice(Number(event.target.dataset.index), 1);
+      save();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+  </html>
+  {
+  "name": "SkillTrack",
+  "short_name": "SkillTrack",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071b36",
+  "theme_color": "#17102f"
+}
+<link rel="manifest" href="manifest.json">
